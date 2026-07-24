@@ -1,0 +1,71 @@
+version: "3.9"
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: ppe_mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: ppe_safety_db
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: echo 'db.adminCommand("ping")' | mongosh localhost/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: ppe_backend
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: production
+      DEBUG: "false"
+      MONGO_URI: mongodb://mongodb:27017
+      MONGO_DB_NAME: ppe_safety_db
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change_this_to_a_long_random_string}
+      DETECTION_SOURCE: mock
+      STORAGE_BACKEND: local
+      LOCAL_STORAGE_ROOT: /app/storage/violations
+    volumes:
+      - backend_storage:/app/storage
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: curl -f http://localhost:8000/ || exit 1
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000/api/v1}
+    container_name: ppe_frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:8000/api/v1}
+    depends_on:
+      - backend
+
+  dashboard:
+    build: ./dashboard
+    container_name: ppe_dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      API_BASE_URL: http://backend:8000/api/v1
+      DASHBOARD_USERNAME: ${DASHBOARD_USERNAME:-operator}
+      DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD:-operator123}
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
+  backend_storage:

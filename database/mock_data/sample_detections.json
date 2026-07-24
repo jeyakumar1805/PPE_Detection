@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "camera_id": "camera-01",
+  "timestamp": "2026-07-23T10:30:00+00:00",
+  "detections": [
+    {
+      "class": "Person",
+      "confidence": 0.98,
+      "bounding_box": {"x": 120, "y": 80, "width": 90, "height": 180}
+    },
+    {
+      "class": "No Hard Hat",
+      "confidence": 0.95,
+      "bounding_box": {"x": 130, "y": 80, "width": 40, "height": 40}
+    },
+    {
+      "class": "No Vest",
+      "confidence": 0.92,
+      "bounding_box": {"x": 120, "y": 130, "width": 80, "height": 90}
+    }
+  ]
+}
