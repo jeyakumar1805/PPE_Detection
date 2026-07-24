@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # PPE Safety Monitoring System
 
 A production-grade real-time Industrial Safety Monitoring System using YOLOv11 for PPE (Personal Protective Equipment) detection. Built with FastAPI, React, MongoDB, and Streamlit.
@@ -246,3 +247,6 @@ Academic project — see LICENSE.
 ---
 
 **Built with ❤️ for industrial safety.**
+=======
+# PPE_Detection
+>>>>>>> cce90223ee6af4a3312e2798a09252b04ea1dc22
